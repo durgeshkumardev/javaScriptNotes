@@ -2,7 +2,7 @@
 
 > **Course:** MERN Stack Development  
 > **Module:** JavaScript Fundamentals  
-> **Instructor:** Durgesh Kumar
+
 
 ---
 
