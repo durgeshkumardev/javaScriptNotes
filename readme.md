@@ -709,16 +709,903 @@ After completing this JavaScript module, students will be able to:
 
 ---
 
-# Next Class
+# Module 2: Variables and Data Types
 
-In the next class, we will cover:
+## Introduction
 
-- Variables
-- Data Types
-- Naming Conventions
-- Memory Allocation
-- Primitive and Non-Primitive Data Types
-- Type Conversion
+In programming, we need to store information such as a person's name, age, salary, marks, etc. JavaScript provides **variables** to store data in memory.
 
-Happy Learning!
-🚀
+A variable is a named container that holds a value.
+
+---
+
+# What is a Variable?
+
+A **variable** is a memory location used to store data that can be used and modified during program execution.
+
+### Example
+
+```javascript
+let name = "Durgesh";
+let age = 22;
+
+console.log(name);
+console.log(age);
+```
+
+**Output**
+
+```
+Durgesh
+22
+```
+
+---
+
+# Why Do We Use Variables?
+
+Variables help us to:
+
+- Store data
+- Reuse data
+- Update data
+- Perform calculations
+- Make programs dynamic
+
+Without variables, every value would have to be written manually.
+
+---
+
+# Rules for Naming Variables
+
+A variable name is called an **Identifier**.
+
+### Rules
+
+✅ Variable names can contain
+
+- Letters (A-Z, a-z)
+- Numbers (0-9)
+- Underscore (_)
+- Dollar Sign ($)
+
+---
+
+### Variable names cannot
+
+❌ Start with a number
+
+```javascript
+let 123name = "John";
+```
+
+---
+
+❌ Contain spaces
+
+```javascript
+let first name = "John";
+```
+
+---
+
+❌ Use special characters
+
+```javascript
+let user@name = "John";
+```
+
+---
+
+### Examples
+
+Valid
+
+```javascript
+let name;
+let userName;
+let first_name;
+let $salary;
+let age1;
+```
+
+Invalid
+
+```javascript
+let 1age;
+let first name;
+let @salary;
+```
+
+---
+
+# Keywords vs Identifiers
+
+## Keywords
+
+Keywords are reserved words that already have a meaning in JavaScript.
+
+Examples
+
+```javascript
+let
+const
+var
+if
+else
+for
+while
+function
+return
+class
+```
+
+You cannot use keywords as variable names.
+
+```javascript
+let if = 10;
+```
+
+This will produce an error.
+
+---
+
+## Identifiers
+
+Identifiers are names given by programmers.
+
+Examples
+
+```javascript
+let studentName;
+let totalMarks;
+let salary;
+```
+
+---
+
+# Declaring Variables
+
+JavaScript provides three keywords to declare variables.
+
+- var
+- let
+- const
+
+---
+
+# var
+
+`var` was introduced in older versions of JavaScript.
+
+Example
+
+```javascript
+var name = "Durgesh";
+
+console.log(name);
+```
+
+### Characteristics
+
+- Can be redeclared
+- Can be reassigned
+- Function scoped
+- Hoisted
+
+Example
+
+```javascript
+var age = 20;
+var age = 30;
+
+console.log(age);
+```
+
+Output
+
+```
+30
+```
+
+---
+
+# let
+
+`let` was introduced in ES6.
+
+Example
+
+```javascript
+let city = "Lucknow";
+
+console.log(city);
+```
+
+### Characteristics
+
+- Cannot be redeclared
+- Can be reassigned
+- Block scoped
+
+Example
+
+```javascript
+let age = 20;
+
+age = 21;
+
+console.log(age);
+```
+
+Output
+
+```
+21
+```
+
+---
+
+# const
+
+`const` is used for values that should not change.
+
+Example
+
+```javascript
+const PI = 3.14159;
+
+console.log(PI);
+```
+
+Characteristics
+
+- Cannot be redeclared
+- Cannot be reassigned
+- Block scoped
+- Value must be assigned during declaration
+
+Example
+
+```javascript
+const country = "India";
+
+country = "USA";
+```
+
+Output
+
+```
+TypeError
+```
+
+---
+
+# Difference Between var, let and const
+
+| Feature | var | let | const |
+|----------|-----|-----|--------|
+| Redeclare | ✅ | ❌ | ❌ |
+| Reassign | ✅ | ✅ | ❌ |
+| Scope | Function | Block | Block |
+| Hoisting | Yes | Yes (TDZ) | Yes (TDZ) |
+
+---
+
+# Data Types
+
+A data type tells JavaScript what kind of value is stored inside a variable.
+
+JavaScript has two categories of data types.
+
+- Primitive Data Types
+- Non-Primitive Data Types
+
+---
+
+# Primitive Data Types
+
+Primitive data types store a single value.
+
+There are **7 primitive data types**.
+
+---
+
+## 1. Number
+
+Stores integers and decimal values.
+
+```javascript
+let age = 22;
+let salary = 25000.50;
+
+console.log(age);
+console.log(salary);
+```
+
+---
+
+## 2. String
+
+Stores text.
+
+```javascript
+let name = "Durgesh";
+
+console.log(name);
+```
+
+Strings can be written using
+
+```javascript
+" "
+' '
+` `
+```
+
+---
+
+## 3. Boolean
+
+Stores only two values.
+
+```javascript
+true
+false
+```
+
+Example
+
+```javascript
+let isLogin = true;
+
+console.log(isLogin);
+```
+
+---
+
+## 4. Undefined
+
+A variable declared but not assigned a value.
+
+```javascript
+let city;
+
+console.log(city);
+```
+
+Output
+
+```
+undefined
+```
+
+---
+
+## 5. Null
+
+Represents an intentional empty value.
+
+```javascript
+let data = null;
+
+console.log(data);
+```
+
+---
+
+## 6. BigInt
+
+Stores very large integers.
+
+Example
+
+```javascript
+let number = 123456789123456789123456789n;
+
+console.log(number);
+```
+
+---
+
+## 7. Symbol
+
+Creates unique identifiers.
+
+Example
+
+```javascript
+let id = Symbol("id");
+
+console.log(id);
+```
+
+---
+
+# Non-Primitive Data Types
+
+These can store multiple values.
+
+Examples
+
+- Object
+- Array
+- Function
+
+---
+
+## Object
+
+```javascript
+let student = {
+    name: "Durgesh",
+    age: 22
+};
+
+console.log(student);
+```
+
+---
+
+## Array
+
+```javascript
+let numbers = [10,20,30,40];
+
+console.log(numbers);
+```
+
+---
+
+## Function
+
+```javascript
+function greet(){
+    console.log("Hello");
+}
+
+greet();
+```
+
+---
+
+# typeof Operator
+
+Used to check the data type.
+
+Example
+
+```javascript
+console.log(typeof "Durgesh");
+console.log(typeof 10);
+console.log(typeof true);
+console.log(typeof undefined);
+console.log(typeof null);
+```
+
+Output
+
+```
+string
+number
+boolean
+undefined
+object
+```
+
+> **Note:** `typeof null` returns `"object"` due to a historical bug in JavaScript.
+
+---
+
+# Dynamic Typing
+
+JavaScript is a dynamically typed language.
+
+A variable can store different types of values.
+
+Example
+
+```javascript
+let value = 10;
+
+value = "Hello";
+
+value = true;
+
+console.log(value);
+```
+
+---
+
+# Type Conversion
+
+JavaScript can convert one data type into another.
+
+There are two types of conversion.
+
+- Implicit Type Conversion
+- Explicit Type Conversion
+
+---
+
+## Implicit Conversion
+
+Automatically performed by JavaScript.
+
+Example
+
+```javascript
+console.log("10" + 5);
+```
+
+Output
+
+```
+105
+```
+
+---
+
+## Explicit Conversion
+
+Done by the programmer.
+
+### String to Number
+
+```javascript
+let age = "22";
+
+console.log(Number(age));
+```
+
+---
+
+### Number to String
+
+```javascript
+let number = 100;
+
+console.log(String(number));
+```
+
+---
+
+### Boolean Conversion
+
+```javascript
+console.log(Boolean(1));
+console.log(Boolean(0));
+```
+
+Output
+
+```
+true
+false
+```
+
+---
+
+# Practice Questions
+
+1. Create variables using `var`, `let`, and `const`.
+2. Store your name, age, and city.
+3. Print all variables.
+4. Find the data type of each variable.
+5. Convert a string `"100"` into a number.
+6. Convert `500` into a string.
+7. Check the type of `null`.
+8. Create an array and print it.
+9. Create an object representing a student.
+10. Create a function and call it.
+
+---
+
+# Homework
+
+- Create 10 variables using different data types.
+- Practice `typeof`.
+- Learn the difference between `var`, `let`, and `const`.
+- Practice type conversion.
+
+---
+
+# Module 3: Operators
+
+## Introduction
+
+Operators are special symbols used to perform operations on variables and values.
+
+Example
+
+```javascript
+let a = 10;
+let b = 5;
+
+console.log(a + b);
+```
+
+---
+
+# Types of Operators
+
+JavaScript provides the following types of operators:
+
+1. Arithmetic Operators
+2. Assignment Operators
+3. Comparison Operators
+4. Logical Operators
+5. Increment and Decrement Operators
+6. Ternary Operator
+7. Nullish Coalescing Operator
+8. Optional Chaining Operator
+
+---
+
+# 1. Arithmetic Operators
+
+Arithmetic operators perform mathematical calculations.
+
+| Operator | Description | Example |
+|----------|-------------|---------|
+| + | Addition | 10 + 5 |
+| - | Subtraction | 10 - 5 |
+| * | Multiplication | 10 * 5 |
+| / | Division | 10 / 5 |
+| % | Modulus | 10 % 3 |
+| ** | Exponent | 2 ** 3 |
+
+Example
+
+```javascript
+let a = 10;
+let b = 3;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);
+console.log(a ** b);
+```
+
+---
+
+# 2. Assignment Operators
+
+Used to assign values to variables.
+
+| Operator | Example |
+|----------|---------|
+| = | x = 10 |
+| += | x += 5 |
+| -= | x -= 5 |
+| *= | x *= 5 |
+| /= | x /= 5 |
+| %= | x %= 5 |
+
+Example
+
+```javascript
+let x = 10;
+
+x += 5;
+
+console.log(x);
+```
+
+---
+
+# 3. Comparison Operators
+
+Comparison operators compare two values and return either `true` or `false`.
+
+| Operator | Description |
+|----------|-------------|
+| == | Equal (checks value only) |
+| === | Strict Equal (checks value and data type) |
+| != | Not Equal |
+| !== | Strict Not Equal |
+| > | Greater Than |
+| < | Less Than |
+| >= | Greater Than or Equal |
+| <= | Less Than or Equal |
+
+Example
+
+```javascript
+console.log(10 == "10");
+console.log(10 === "10");
+console.log(10 != 5);
+console.log(10 > 5);
+```
+
+---
+
+# Difference Between == and ===
+
+```javascript
+console.log(10 == "10");
+```
+
+Output
+
+```
+true
+```
+
+Because only values are compared.
+
+```javascript
+console.log(10 === "10");
+```
+
+Output
+
+```
+false
+```
+
+Because values and data types are compared.
+
+---
+
+# 4. Logical Operators
+
+Logical operators combine multiple conditions.
+
+| Operator | Description |
+|----------|-------------|
+| && | AND |
+| \|\| | OR |
+| ! | NOT |
+
+Example
+
+```javascript
+let age = 20;
+let hasLicense = true;
+
+console.log(age >= 18 && hasLicense);
+console.log(age >= 18 || false);
+console.log(!hasLicense);
+```
+
+---
+
+# 5. Increment and Decrement Operators
+
+## Increment (++)
+
+```javascript
+let a = 5;
+
+a++;
+
+console.log(a);
+```
+
+Output
+
+```
+6
+```
+
+---
+
+## Decrement (--)
+
+```javascript
+let b = 10;
+
+b--;
+
+console.log(b);
+```
+
+Output
+
+```
+9
+```
+
+---
+
+# 6. Ternary Operator
+
+Syntax
+
+```javascript
+condition ? value1 : value2;
+```
+
+Example
+
+```javascript
+let age = 20;
+
+let result = age >= 18 ? "Eligible" : "Not Eligible";
+
+console.log(result);
+```
+
+---
+
+# 7. Nullish Coalescing Operator (??)
+
+Returns the right-hand value only if the left-hand value is `null` or `undefined`.
+
+```javascript
+let username = null;
+
+console.log(username ?? "Guest");
+```
+
+Output
+
+```
+Guest
+```
+
+---
+
+# 8. Optional Chaining Operator (?.)
+
+Safely accesses nested object properties.
+
+```javascript
+let user = {
+    name: "Durgesh"
+};
+
+console.log(user.address?.city);
+```
+
+Output
+
+```
+undefined
+```
+
+No error is thrown.
+
+---
+
+# Operator Precedence
+
+Operators are executed based on precedence.
+
+Example
+
+```javascript
+console.log(10 + 5 * 2);
+```
+
+Output
+
+```
+20
+```
+
+Multiplication is performed before addition.
+
+---
+
+# Practice Questions
+
+1. Perform all arithmetic operations on two numbers.
+2. Demonstrate all assignment operators.
+3. Compare two values using `==` and `===`.
+4. Use logical operators with different conditions.
+5. Write a program using the ternary operator.
+6. Practice `??` and `?.`.
+
+---
+
+# Homework
+
+1. Create a simple calculator using arithmetic operators.
+2. Compare five pairs of values using comparison operators.
+3. Write five programs using logical operators.
+4. Create an eligibility checker using the ternary operator.
+5. Practice increment and decrement operators.
